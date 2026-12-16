@@ -1,8 +1,6 @@
 name: Update Paint4Mac
 
 on:
-  schedule:
-    - cron: '37 * * * *'
   workflow_dispatch:
   push:
     branches: [main]

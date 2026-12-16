@@ -27,7 +27,7 @@ brew uninstall --cask paint4mac
 
 ## Maintenance
 
-The [updater](https://github.com/tidus4400/homebrew-tap/actions/workflows/update.yml) checks the latest stable [Paint4Mac release](https://github.com/tidus4400/Paint4Mac/releases/latest) hourly. Maintainers can also use **Run workflow** on `main`. GitHub can [pause scheduled workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) after 60 days of repository inactivity.
+The [Paint4Mac release workflow](https://github.com/tidus4400/Paint4Mac/blob/main/.github/workflows/homebrew.yml) starts the [updater](https://github.com/tidus4400/homebrew-tap/actions/workflows/update.yml) after publishing a stable release. The updater also runs when its scripts or workflows change. Maintainers can retry with **Run workflow** on `main`. There is no polling schedule.
 
 The updater checks both disk images against GitHub's digests and the release checksum file. It tests installation, Apple signatures, architecture, Homebrew audit and removal on native Intel and Apple Silicon Macs. Only the final job has permission to commit the tested cask. Repeating an update leaves the tap unchanged.
 
