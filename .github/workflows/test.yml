@@ -5,6 +5,11 @@ on:
     branches: [main]
     paths: ['Casks/paint4mac.rb']
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      candidate:
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -28,7 +33,20 @@ jobs:
       HOMEBREW_NO_AUTO_UPDATE: '1'
       HOMEBREW_NO_INSTALL_CLEANUP: '1'
     steps:
-      - name: Install from the public tap
+      - name: Download candidate from this workflow
+        if: inputs.candidate
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: paint4mac-cask
+          path: candidate/Casks
+      - name: Use a local tap for the candidate
+        if: inputs.candidate
+        run: |
+          git init -b main candidate
+          git -C candidate add Casks/paint4mac.rb
+          git -C candidate -c user.name=CI -c user.email=ci@example.invalid commit -m "Test candidate"
+          brew tap tidus4400/tap "file://$GITHUB_WORKSPACE/candidate"
+      - name: Install Paint4Mac with Homebrew
         run: |
           mkdir -p "$RUNNER_TEMP/Apps"
           brew install --cask --appdir="$RUNNER_TEMP/Apps" "$CASK"

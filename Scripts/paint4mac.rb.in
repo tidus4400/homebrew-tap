@@ -1,0 +1,16 @@
+cask "paint4mac" do
+  arch arm: "AppleSilicon", intel: "Intel"
+
+  version "@VERSION@"
+  sha256 arm:   "@AppleSilicon@",
+         intel: "@Intel@"
+
+  url "https://github.com/tidus4400/Paint4Mac/releases/download/v#{version}/Paint4Mac-#{arch}.dmg"
+  name "Paint4Mac"
+  desc "Bitmap editor inspired by Windows 95 Paint"
+  homepage "https://github.com/tidus4400/Paint4Mac/"
+
+  depends_on macos: :big_sur
+
+  app "Paint4Mac.app"
+end
