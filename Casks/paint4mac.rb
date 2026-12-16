@@ -10,7 +10,7 @@ cask "paint4mac" do
   desc "Bitmap editor inspired by Windows 95 Paint"
   homepage "https://github.com/tidus4400/Paint4Mac/"
 
-  depends_on macos: ">= :big_sur"
+  depends_on macos: :big_sur
 
   app "Paint4Mac.app"
 end
