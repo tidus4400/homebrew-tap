@@ -1,9 +1,9 @@
 cask "paint4mac" do
   arch arm: "AppleSilicon", intel: "Intel"
 
-  version "0.1.3"
-  sha256 arm:   "8990b4d80565d70ae407bfd522f4ec5bac39159b2fe1faea5e65f4e3c5b23a75",
-         intel: "2eff6281eaf44bf3ab8943f01427ce3ac17ca27d72581f51af3848a3c1affd56"
+  version "0.1.4"
+  sha256 arm:   "724b5c801d06f25aa0174a657b9a4b83888aa2bec9a88b5997a3ccb4e04d9d01",
+         intel: "5f8247e5e096d7830eed76d34dfc18ea0680e0ad706a461809d70a7dec906f1a"
 
   url "https://github.com/tidus4400/Paint4Mac/releases/download/v#{version}/Paint4Mac-#{arch}.dmg"
   name "Paint4Mac"
