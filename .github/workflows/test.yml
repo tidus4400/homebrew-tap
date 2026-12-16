@@ -1,0 +1,56 @@
+name: Test Paint4Mac cask
+
+on:
+  push:
+    branches: [main]
+    paths: ['Casks/paint4mac.rb']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    name: Homebrew install on ${{ matrix.arch }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            arch: arm64
+          - runner: macos-15-intel
+            arch: x86_64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    env:
+      CASK: tidus4400/tap/paint4mac
+      HOMEBREW_NO_ANALYTICS: '1'
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+      HOMEBREW_NO_INSTALL_CLEANUP: '1'
+    steps:
+      - name: Install from the public tap
+        run: |
+          mkdir -p "$RUNNER_TEMP/Apps"
+          brew install --cask --appdir="$RUNNER_TEMP/Apps" "$CASK"
+      - name: Verify the installed version, architecture and Apple signature
+        env:
+          ARCH: ${{ matrix.arch }}
+        run: |
+          set -euo pipefail
+          app="$RUNNER_TEMP/Apps/Paint4Mac.app"
+          version=$(brew list --cask --versions paint4mac | awk '{print $2}')
+          test -n "$version"
+          test "$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")" = "$version"
+          test "$(uname -m)" = "$ARCH"
+          for file in "$app/Contents/MacOS/Paint4Mac" "$app/Contents/Frameworks/libswift_Concurrency.dylib"; do
+            test "$(xcrun lipo -archs "$file")" = "$ARCH"
+          done
+          codesign --verify --deep --strict "$app"
+          codesign --verify -R='anchor apple generic and identifier "com.tidus4400.Paint4Mac" and certificate leaf[subject.OU] = "TCV78JL773"' "$app"
+          echo "Verified Paint4Mac $version for $ARCH"
+      - name: Audit the cask
+        run: brew audit --strict --cask "$CASK"
+      - name: Check removal
+        run: |
+          brew uninstall --cask paint4mac
+          test ! -e "$RUNNER_TEMP/Apps/Paint4Mac.app"
