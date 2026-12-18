@@ -10,7 +10,9 @@
 brew install --cask tidus4400/tap/paint4mac
 ```
 
-The app supports macOS 11 or later. It is signed with Apple Developer ID. Apple has not notarized it, so macOS may block the first launch.
+Paint4Mac requires macOS 11 or later. Starting with v0.1.8, both the Intel and Apple Silicon builds are signed with a Developer ID certificate and notarized by Apple. Each app includes Apple’s notarization ticket so macOS can verify it offline.
+
+On first launch, macOS may ask whether you want to open Paint4Mac because it was downloaded from the internet. Choose **Open** in this [standard confirmation dialog](https://support.apple.com/en-us/102445).
 
 ## Upgrade
 
